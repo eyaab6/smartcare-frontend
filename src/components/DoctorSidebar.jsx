@@ -22,7 +22,7 @@ const menuItems = [
   { name: "Mes patients", path: "/medecin/patients", icon: Users },
   { name: "Consultations", path: "/medecin/consultations", icon: Stethoscope },
   { name: "Prescriptions", path: "/medecin/prescriptions", icon: FileText },
-  { name: "Synthèses IA", path: "/medecin/syntheses", icon: BrainCircuit },
+  { name: "Synthèses IA", path: "/medecin/syntheses-ia", icon: BrainCircuit },
   { name: "Messagerie", path: "/medecin/messagerie", icon: MessageSquare },
   { name: "Mon profil", path: "/medecin/profil", icon: UserRound }
 ];

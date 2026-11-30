@@ -42,6 +42,7 @@ function App() {
           <Route path="consultations" element={<Consultations />} />
           <Route path="prescriptions" element={<Prescriptions />} />
           <Route path="syntheses-ia" element={<SynthesesIA />} />
+          <Route path="syntheses" element={<Navigate to="/medecin/syntheses-ia" replace />} />
           <Route path="messagerie" element={<Messagerie />} />
           <Route path="profil" element={<ProfilMedecin />} />
         </Route>
