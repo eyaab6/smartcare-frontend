@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -17,6 +16,9 @@ import Prescriptions from "./pages/medecin/Prescriptions";
 import SynthesesIA from "./pages/medecin/SynthesesIA";
 import Messagerie from "./pages/medecin/Messagerie";
 import ProfilMedecin from "./pages/medecin/ProfilMedecin";
+import Login from "./pages/medecin/auth/Login";
+import Register from "./pages/medecin/auth/Register";
+
 function DoctorLayout() {
   return (
     <div className="flex min-h-screen bg-slate-50">
@@ -33,7 +35,15 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/medecin" replace />} />
+
+        {/* Redirection vers la connexion */}
+        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route path="/register" element={<Register />} />
+
+        {/* Page de connexion */}
+        <Route path="/login" element={<Login />} />
+
+        {/* Espace médecin */}
         <Route path="/medecin" element={<DoctorLayout />}>
           <Route index element={<Dashboard />} />
           <Route path="agenda" element={<Agenda />} />
@@ -46,6 +56,7 @@ function App() {
           <Route path="messagerie" element={<Messagerie />} />
           <Route path="profil" element={<ProfilMedecin />} />
         </Route>
+
       </Routes>
     </BrowserRouter>
   );

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { CalendarDays, Search, CalendarX, Info, Check, CalendarClock, X, Eye, RotateCcw } from 'lucide-react';
+import { Search, CalendarX, Info, Check, CalendarClock, X, Eye } from 'lucide-react';
 
 // À remplacer par les données de l'API Spring Boot lors de l'intégration.
 // Structure attendue à valider avec l'équipe backend :

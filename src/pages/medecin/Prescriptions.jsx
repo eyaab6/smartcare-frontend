@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ClipboardList, Search, FilePlus2, X, Info, AlertCircle,
   LoaderCircle, FileText, Eye
 } from "lucide-react";
 
 const STATUTS = ["Tous", "Brouillon", "Validée", "Annulée"];
+const LISTE_VIDE = [];
+const LIGNE_INITIALE = { id: 0, medicament: "", posologie: "", duree: "" };
 
 const etatInitial = {
   consultationId: "",
@@ -13,25 +15,19 @@ const etatInitial = {
   instructions: "",
 };
 
-export default function Prescriptions() {
-  // À remplacer par les réponses des API authentifiées.
-  const [prescriptions, setPrescriptions] = useState([]);
-  const [consultations, setConsultations] = useState([]);
-  const [chargement, setChargement] = useState(false);
-  const [erreur, setErreur] = useState("");
+export default function Prescriptions({
+  prescriptions = LISTE_VIDE,
+  consultations = LISTE_VIDE,
+  chargement = false,
+  erreur = "",
+}) {
   const [recherche, setRecherche] = useState("");
   const [statut, setStatut] = useState("Tous");
   const [formulaireOuvert, setFormulaireOuvert] = useState(false);
   const [selection, setSelection] = useState(null);
   const [formulaire, setFormulaire] = useState(etatInitial);
-  const [lignes, setLignes] = useState([{ id: crypto.randomUUID(), medicament: "", posologie: "", duree: "" }]);
+  const [lignes, setLignes] = useState([LIGNE_INITIALE]);
   const [message, setMessage] = useState("");
-
-  // À connecter plus tard : GET /.../prescriptions et GET /.../consultations
-  // Ne pas utiliser de données patients fictives dans cet écran.
-  useEffect(() => {
-    setChargement(false);
-  }, []);
 
   const resultat = useMemo(() => prescriptions.filter((p) => {
     const texte = `${p.patientNom ?? ""} ${p.reference ?? ""}`.toLowerCase();
@@ -52,7 +48,7 @@ export default function Prescriptions() {
   };
 
   const ajouterLigne = () => setLignes((prev) => [
-    ...prev, { id: crypto.randomUUID(), medicament: "", posologie: "", duree: "" }
+    ...prev, { ...LIGNE_INITIALE, id: prev.at(-1).id + 1 }
   ]);
 
   const modifierLigne = (id, champ, valeur) => setLignes((prev) =>
@@ -64,7 +60,7 @@ export default function Prescriptions() {
   const fermerFormulaire = () => {
     setFormulaireOuvert(false);
     setFormulaire(etatInitial);
-    setLignes([{ id: crypto.randomUUID(), medicament: "", posologie: "", duree: "" }]);
+    setLignes([LIGNE_INITIALE]);
     setMessage("");
   };
 

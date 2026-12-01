@@ -1,5 +1,4 @@
-
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 import {
   LayoutDashboard,
@@ -28,6 +27,12 @@ const menuItems = [
 ];
 
 function DoctorSidebar() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    navigate("/login", { replace: true });
+  };
+
   return (
     <aside className="w-64 min-h-screen bg-white border-r border-gray-200 flex flex-col shrink-0">
       <div className="p-6 flex items-center gap-3 border-b border-gray-100">
@@ -69,11 +74,16 @@ function DoctorSidebar() {
         })}
       </nav>
 
+      {/* Bouton de déconnexion */}
       <div className="p-4 border-t border-gray-100">
-        <div className="flex items-center gap-3 px-4 py-3 text-gray-400 text-sm">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-600 hover:bg-red-50 text-sm font-medium transition-colors cursor-pointer"
+        >
           <LogOut size={19} />
           Déconnexion
-        </div>
+        </button>
       </div>
     </aside>
   );

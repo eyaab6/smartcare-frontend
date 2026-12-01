@@ -1,15 +1,17 @@
 import { useMemo, useState } from "react";
 import { ClipboardList, Search, Stethoscope, Info, X, FileText } from "lucide-react";
 
+const CONSULTATIONS_VIDES = [];
+
 // À remplacer par les consultations autorisées renvoyées par l'API Spring Boot.
 // Aucun dossier médical fictif n'est créé dans le frontend.
-export default function Consultations({ consultations = [], chargement = false, erreur = "" }) {
+export default function Consultations({ consultations, chargement = false, erreur = "" }) {
   const [recherche, setRecherche] = useState("");
   const [filtre, setFiltre] = useState("tous");
   const [selection, setSelection] = useState(null);
   const [noteBrouillon, setNoteBrouillon] = useState("");
 
-  const liste = Array.isArray(consultations) ? consultations : [];
+  const liste = Array.isArray(consultations) ? consultations : CONSULTATIONS_VIDES;
   const filtres = useMemo(() => {
     return liste.filter((consultation) => {
       const patient = consultation.patient;

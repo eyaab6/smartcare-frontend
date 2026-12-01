@@ -11,10 +11,7 @@ const champs = [
   { cle: "numeroOrdre", libelle: "Numéro d'inscription professionnelle", icone: ShieldCheck },
 ];
 
-export default function ProfilMedecin() {
-  // Remplacer par une récupération GET /api/medecins/me après validation du contrat API.
-  const [profil, setProfil] = useState(null);
-  const [etat, setEtat] = useState("non-charge"); // non-charge | chargement | pret | erreur
+export default function ProfilMedecin({ profil = null, etat = "non-charge" }) {
   const [edition, setEdition] = useState(false);
   const [formulaire, setFormulaire] = useState({});
   const [message, setMessage] = useState("");
